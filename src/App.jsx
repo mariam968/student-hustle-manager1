@@ -9,8 +9,9 @@ import Planner from "./components/Planner";
 
 function App() {
   const [activePage, setActivePage] = useState("dashboard");
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // PAGE RENDER FUNCTION
+  // RENDER PAGE
   const renderPage = () => {
     switch (activePage) {
       case "sales":
@@ -18,7 +19,7 @@ function App() {
       case "debts":
         return <Debts />;
       case "stock":
-        return <Stock />;   // ✅ FIXED
+        return <Stock />;
       case "planner":
         return <Planner />;
       default:
@@ -26,36 +27,41 @@ function App() {
     }
   };
 
+  // HANDLE NAVIGATION (auto-close menu on mobile)
+  const handleNav = (page) => {
+    setActivePage(page);
+    setMenuOpen(false);
+  };
+
   return (
     <div className="app">
-      
+
       {/* SIDEBAR */}
-      <div className="sidebar">
+      <div className={`sidebar ${menuOpen ? "open" : ""}`}>
         <h2>💼 Student Hustle Manager</h2>
 
-        <button onClick={() => setActivePage("dashboard")}>
-          Dashboard
-        </button>
-
-        <button onClick={() => setActivePage("sales")}>
-          Sales
-        </button>
-
-        <button onClick={() => setActivePage("debts")}>
-          Debts
-        </button>
-
-        <button onClick={() => setActivePage("stock")}>
-          Stock
-        </button>
-
-        <button onClick={() => setActivePage("planner")}>
-          Planner
-        </button>
+        <button onClick={() => handleNav("dashboard")}>Dashboard</button>
+        <button onClick={() => handleNav("sales")}>Sales</button>
+        <button onClick={() => handleNav("debts")}>Debts</button>
+        <button onClick={() => handleNav("stock")}>Stock</button>
+        <button onClick={() => handleNav("planner")}>Planner</button>
       </div>
 
       {/* MAIN CONTENT */}
       <div className="main-content">
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          style={{
+            marginBottom: "10px",
+            padding: "8px",
+            cursor: "pointer"
+          }}
+        >
+          ☰ Menu
+        </button>
+
         {renderPage()}
       </div>
 

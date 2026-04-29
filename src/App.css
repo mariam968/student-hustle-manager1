@@ -1,11 +1,10 @@
-/* RESET (SAFE) */
+/* GENERAL */
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f5f6fa;
 }
 
-/* APP LAYOUT */
+/* LAYOUT */
 .app {
   display: flex;
   height: 100vh;
@@ -14,111 +13,126 @@ body {
 /* SIDEBAR */
 .sidebar {
   width: 220px;
-  background: #1e1e2f;
+  background: black;
   color: white;
   padding: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .sidebar h2 {
   margin-bottom: 20px;
+  font-size: 18px;
 }
 
+/* SIDEBAR BUTTONS */
 .sidebar button {
-  display: block;
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 10px;
-  background: none;
+  padding: 12px;
+  margin: 5px 0;
   border: none;
+  background: gray;
   color: white;
-  text-align: left;
   cursor: pointer;
+  text-align: left;
   border-radius: 5px;
 }
 
 .sidebar button:hover {
-  background: #34344a;
+  background: darkgray;
 }
 
 /* MAIN CONTENT */
 .main-content {
   flex: 1;
-  padding: 20px;
+  padding: 30px;
+  background: white;
   overflow-y: auto;
+}
+
+/* HEADINGS */
+h1 {
+  margin-bottom: 20px;
 }
 
 /* FORM */
 .form {
   display: flex;
+  flex-direction: column;
   gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 15px;
+  margin-bottom: 20px;
 }
 
 .form input,
 .form select {
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 10px;
+  font-size: 14px;
 }
 
+/* BUTTON */
 .form button {
-  padding: 8px 12px;
+  padding: 10px;
   border: none;
-  background: #4cafef;
+  background: black;
   color: white;
-  border-radius: 5px;
   cursor: pointer;
+  border-radius: 5px;
 }
 
 .form button:hover {
-  background: #3a9edb;
+  background: gray;
 }
 
-/* NORMAL CARD (ALL PAGES) */
+/* CARD */
 .card {
-  background: white;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 10px;
+  background: lightgray;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-/* DASHBOARD ONLY */
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
+/* SMALL TEXT */
+.small {
+  color: blue;
+  font-size: 12px;
 }
 
-.dashboard-card {
-  background: white;
-  padding: 15px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-/* COLORS */
-.green {
+/* SUCCESS */
+.success {
   color: green;
+  margin-right: 10px;
 }
 
-.red {
-  color: red;
-}
+/* ========================= */
+/* 📱 MOBILE RESPONSIVENESS */
+/* ========================= */
 
-/* STOCK PAGE (FORCE NORMAL LOOK) */
-.stock-page {
-  display: block;
-}
+@media (max-width: 768px) {
 
-.stock-summary {
-  margin-top: 20px;
-}
+  .app {
+    flex-direction: column;
+  }
 
-.stock-list {
-  margin-top: 20px;
+  /* SIDEBAR HIDDEN BY DEFAULT */
+  .sidebar {
+    position: fixed;
+    left: -220px;
+    top: 0;
+    height: 100%;
+    width: 220px;
+    transition: 0.3s;
+    z-index: 1000;
+  }
+
+  /* WHEN OPEN */
+  .sidebar.open {
+    left: 0;
+  }
+
+  /* MAIN CONTENT FULL WIDTH */
+  .main-content {
+    padding: 20px;
+  }
 }
