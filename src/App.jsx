@@ -11,7 +11,6 @@ function App() {
   const [activePage, setActivePage] = useState("dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // RENDER PAGE
   const renderPage = () => {
     switch (activePage) {
       case "sales":
@@ -27,15 +26,13 @@ function App() {
     }
   };
 
-  // HANDLE NAVIGATION (auto-close menu on mobile)
   const handleNav = (page) => {
     setActivePage(page);
-    setMenuOpen(false);
+    setMenuOpen(false); // close menu after click
   };
 
   return (
     <div className="app">
-
       {/* SIDEBAR */}
       <div className={`sidebar ${menuOpen ? "open" : ""}`}>
         <h2>💼 Student Hustle Manager</h2>
@@ -49,22 +46,13 @@ function App() {
 
       {/* MAIN CONTENT */}
       <div className="main-content">
-
-        {/* MOBILE MENU BUTTON */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          style={{
-            marginBottom: "10px",
-            padding: "8px",
-            cursor: "pointer"
-          }}
-        >
-          ☰ Menu
+        {/* MENU BUTTON (ONLY FOR MOBILE FEEL) */}
+        <button className="menu-btn" onClick={() => setMenuOpen(!menuOpen)}>
+          ☰
         </button>
 
         {renderPage()}
       </div>
-
     </div>
   );
 }

@@ -22,7 +22,6 @@ body {
 
 .sidebar h2 {
   margin-bottom: 20px;
-  font-size: 18px;
 }
 
 /* SIDEBAR BUTTONS */
@@ -44,14 +43,25 @@ body {
 /* MAIN CONTENT */
 .main-content {
   flex: 1;
-  padding: 30px;
+  padding: 20px;
   background: white;
   overflow-y: auto;
 }
 
-/* HEADINGS */
-h1 {
-  margin-bottom: 20px;
+/* MENU BUTTON */
+.menu-btn {
+  display: none;
+  padding: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+/* CARD */
+.card {
+  background: lightgray;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
 }
 
 /* FORM */
@@ -65,74 +75,48 @@ h1 {
 .form input,
 .form select {
   padding: 10px;
-  font-size: 14px;
 }
 
-/* BUTTON */
 .form button {
   padding: 10px;
-  border: none;
   background: black;
   color: white;
+  border: none;
   cursor: pointer;
-  border-radius: 5px;
 }
 
-.form button:hover {
-  background: gray;
-}
-
-/* CARD */
-.card {
-  background: lightgray;
-  padding: 10px;
-  margin-bottom: 10px;
-  border-radius: 5px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* SMALL TEXT */
-.small {
-  color: blue;
-  font-size: 12px;
-}
-
-/* SUCCESS */
-.success {
-  color: green;
-  margin-right: 10px;
-}
-
-/* ========================= */
-/* 📱 MOBILE RESPONSIVENESS */
-/* ========================= */
-
+/* ===================== */
+/* 📱 MOBILE FIX */
+/* ===================== */
 @media (max-width: 768px) {
 
   .app {
     flex-direction: column;
   }
 
-  /* SIDEBAR HIDDEN BY DEFAULT */
+  /* SIDEBAR COMPLETELY HIDDEN */
   .sidebar {
     position: fixed;
-    left: -220px;
+    left: -250px; /* fully off screen */
     top: 0;
-    height: 100%;
     width: 220px;
-    transition: 0.3s;
+    height: 100%;
+    transition: left 0.3s ease;
     z-index: 1000;
   }
 
-  /* WHEN OPEN */
   .sidebar.open {
     left: 0;
   }
 
+  /* SHOW MENU BUTTON */
+  .menu-btn {
+    display: block;
+  }
+
   /* MAIN CONTENT FULL WIDTH */
   .main-content {
-    padding: 20px;
+    width: 100%;
+    padding: 15px;
   }
 }
